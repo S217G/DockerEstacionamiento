@@ -1,0 +1,26 @@
+services:
+  api_datos:
+    build:
+      context: ./backend # Busca el Dockerfile en la carpeta backend
+    container_name: smartparking_backend
+    ports:
+      - "8000:8000"
+    networks:
+      - smartparking_network
+    restart: always
+
+  motor_yolo:
+    build:
+      context: ./codigo # Busca el Dockerfile en la carpeta codigo
+    container_name: smartparking_yolo
+    ports:
+      - "5000:5000"
+    networks:
+      - smartparking_network
+    restart: unless-stopped
+    depends_on:
+      - api_datos # Asegura que la API inicie antes que la cámara
+
+networks:
+  smartparking_network:
+    driver: bridge

@@ -1,0 +1,5 @@
+ultralytics==8.3.40
+opencv-python-headless==4.9.0.80
+shapely==2.0.2
+requests==2.31.0
+flask==3.0.2
